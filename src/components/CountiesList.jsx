@@ -2,7 +2,9 @@ import Spinner from "./Spinner"
 import CountryItem from "./CountryItem"
 import Message from "./Message"
 import styles from "./CountryList.module.css"
-export default function CountiesList({cities , isLoading}) {
+import { useCities } from "../context/CitiesContext"
+export default function CountiesList( ) {
+    const {cities , isLoading} = useCities();
     if(isLoading) return <Spinner/>
     if(!cities.length)
         return(
