@@ -1,10 +1,9 @@
 import { useEffect } from "react";
-import styles from "./City.module.css";
 import { useParams } from "react-router-dom";
-import { useCities } from "../context/CitiesContext";
-import Spinner from "./Spinner";
+import { useCities } from "../contexts/CitiesContext";
 import BackButton from "./BackButton";
-
+import styles from "./City.module.css";
+import Spinner from "./Spinner";
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -16,19 +15,18 @@ const formatDate = (date) =>
 
 function City() {
   const { id } = useParams();
-  const {getCity , currentCity , isLoadinig}=useCities();
+  const { getCity, currentCity, isLoading } = useCities();
 
-  // const [searchParams, setSearchParams] = useSearchParams();
-  // const lat = searchParams.get("lat");
-  // const lng = searchParams.get("lng")
-
-  useEffect(function(){
-    getCity(id); 
-  },[id])
+  useEffect(
+    function () {
+      getCity(id);
+    },
+    [id, getCity]
+  );
 
   const { cityName, emoji, date, notes } = currentCity;
 
-   if(isLoadinig) return<Spinner/>
+  if (isLoading) return <Spinner />;
 
   return (
     <div className={styles.city}>
@@ -63,7 +61,7 @@ function City() {
       </div>
 
       <div>
-         <BackButton/>
+        <BackButton />
       </div>
     </div>
   );
